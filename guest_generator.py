@@ -369,7 +369,7 @@ def get_shared_generator_pool() -> ThreadPoolExecutor:
         if _SHARED_GEN_POOL is None:
             _SHARED_GEN_POOL = ThreadPoolExecutor(
                 max_workers=GEN_MAX_WORKERS,
-                thread_name_prefix="abir_gen",
+                thread_name_prefix="niloy_gen",
             )
         return _SHARED_GEN_POOL
 
@@ -1736,5 +1736,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer niloy accounts successfully.")
         return results
