@@ -248,7 +248,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [ABIR-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [NILOY-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -2781,7 +2781,7 @@ async def serve_admin(request):
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "DEV ABIR GLORY", "version": GenConfig.RELEASE_VER})
+    return aiohttp.web.json_response({"pong": True, "app": "DEV NILOY GLORY", "version": GenConfig.RELEASE_VER})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -3053,8 +3053,8 @@ async def api_create_team(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
-        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} DEV ABIR bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "NILOY", owner_username=owner_clean, launch_id=launch_id))
+        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} NILOY bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -3358,7 +3358,7 @@ async def api_start_guild(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "NILOY", owner_username=owner_clean, launch_id=launch_id))
         return aiohttp.web.json_response({"ok": True, "credits_left": 999999, "launch_id": launch_id})
 
     # Reserve credits in memory ONLY — actual deduction happens AFTER bots launch successfully
@@ -3386,7 +3386,7 @@ async def api_start_guild(request):
     }
     _sync_global_creating_flag()
     asyncio.create_task(create_four_accounts(
-        region, guild_id, count, "ABIR",
+        region, guild_id, count, "NILOY",
         owner_username=owner_clean,
         launch_id=launch_id,
         paid_user=s["username"],
