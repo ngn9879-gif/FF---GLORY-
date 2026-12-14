@@ -105,8 +105,8 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin26")
-OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "devloperabir26")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin-niloy-26")
+OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "devloperniloy26")
 GENERATE_BATCH_TIMEOUT = 90.0
 
 # Battle Royale Configuration (Strictly BR Mode)
@@ -4181,7 +4181,7 @@ async def api_clan_reset_baseline(request):
     return aiohttp.web.json_response(data)
 
 
-# Admin & Owner Panel APIs (/admin-panel accepts both Admin26 and devloperabir26)
+# Admin & Owner Panel APIs (/admin-panel accepts both Admin-niloy-26 and devloperniloy26)
 async def api_admin_login(request):
     try:
         body = await request.json()
