@@ -1261,7 +1261,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ᴀʙɪʀ",
+        prefix: str = "ɴɪʟᴏʏ",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
