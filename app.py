@@ -596,8 +596,8 @@ def load_coupons() -> dict:
     with _DATA_LOCK:
         if not os.path.exists(COUPONS_FILE):
             default_coupons = {
-                "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-                "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+                "NILOY-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+                "NILOY-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
             }
             save_coupons(default_coupons)
             return default_coupons
@@ -2489,7 +2489,7 @@ async def create_four_accounts(
     region: str,
     clan_id: str,
     count: int = 4,
-    password_prefix: str = "ABIR",
+    password_prefix: str = "NILOY",
     owner_username: Optional[str] = None,
     launch_id: Optional[str] = None,
     paid_user: Optional[str] = None,
@@ -2542,7 +2542,7 @@ async def create_four_accounts(
         bot_state.log(msg_s, "info")
 
     try:
-        _prog(f"[DEV ABIR GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[DEV NILOY GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         launch_meta["step"] = 2
         launch_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2683,7 +2683,7 @@ async def create_four_accounts(
                 cache_set(uid_s, entry)
                 br_engine.cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} DEV ABIR BR Glory bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} DEV NILOY BR Glory bot workers into lobby...")
         launched_count = 0
         launched_acc_ids = []
         for i, a in enumerate(accounts):
@@ -2732,7 +2732,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} DEV ABIR BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} DEV NILOY BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2753,7 +2753,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV NILOY GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2761,7 +2761,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV NILOY GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2769,7 +2769,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV NILOY GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2777,7 +2777,7 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV NILOY GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
@@ -4647,7 +4647,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"DEV ABIR GLORY Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"DEV NILOY GLORY Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
@@ -4752,4 +4752,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("DEV ABIR GLORY Web System stopped.")
+        print_warning("DEV NILOY GLORY Web System stopped.")
