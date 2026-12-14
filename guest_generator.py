@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV NILOY GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Sequential Pacing & Debounced 429 Circuit Breaker (prevents strike multiplication)
 - Rotating HTTP/HTTPS proxy support (PROXY_URLS env or data/proxies.txt)
 - Dynamic OB version propagation + GetLoginData retry + detailed Clan Join diagnostics
@@ -48,7 +48,7 @@ except Exception:
 # ==================== CONFIG ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.environ.get("ABIR_DATA_DIR")
+    os.environ.get("NILOY_DATA_DIR")
     or os.environ.get("DATA_DIR")
     or os.path.join(CURRENT_DIR, "data")
 )
@@ -101,9 +101,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Abir"
-    PASSWORD_PREFIX = "ABIR"
-    NICK_PREFIX = "ᴀʙɪʀ"
+    BRAND = "Developer Niloy"
+    PASSWORD_PREFIX = "Niloy"
+    NICK_PREFIX = "NILOY"
 
 
 REGIONAL_IPS = {
