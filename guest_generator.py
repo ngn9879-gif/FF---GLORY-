@@ -1589,7 +1589,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ᴀʙɪʀ",
+        prefix: str = "ɴɪʟᴏʏ",
         active_mode: bool = True,
         callback=None,
         bio: Optional[str] = None,
