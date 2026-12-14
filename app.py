@@ -1,8 +1,3 @@
-# -*- coding: utf-8 -*-
-# ==============================================================================
-#  DEV ABIR BR RANK GLORY — Master Web System & Core Automation
-#  Brand: DEV ABIR GLORY | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
-# ==============================================================================
 
 import asyncio
 import base64
