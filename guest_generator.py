@@ -548,7 +548,7 @@ def generate_random_name(prefix: str = "ɴɪʟᴏʏ") -> str:
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "ABIR_OFFICIAL_"
+PASSWORD_BASE = "NILOY_OFFICIAL_"
 
 
 def generate_password() -> str:
