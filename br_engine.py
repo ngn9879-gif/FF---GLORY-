@@ -3292,6 +3292,8 @@ async def _close_writer_fast(writer):
 
 async def functional_battle_royale(addrs, starter_packet, account_region, client_version, key, iv, account_id='', account_data=None, account_level=2, max_reconnects=10, group_id=None):
     ts = _get_team_state(group_id)
+    TEAM_BOTS = int(ts.get('target_size') or globals()['TEAM_BOTS'])
+    TEAM_SIZE = TEAM_BOTS
     reconnects = 0
     if not addrs or ':' not in str(addrs):
         addrs = '202.81.106.94:39699'
