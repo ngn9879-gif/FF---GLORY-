@@ -3855,20 +3855,10 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                                 ts['consecutive_search_timeouts'] = int(ts.get('consecutive_search_timeouts', 0)) + 1
                                 c_timeouts = ts['consecutive_search_timeouts']
                             if c_timeouts >= 2:
-                                print_warning(f'[SEARCH] {c_timeouts}x search timeouts -> refreshing login session for squad')
                                 async with ts['lock']:
                                     ts['consecutive_search_timeouts'] = 0
-                                    for _pinfo in ts['peers'].values():
-                                        _pd = _pinfo.get('data') or {}
-                                        for _ck in (_pd.get('auth_uid'), _pd.get('account_id')):
-                                            if _ck:
-                                                cache_invalidate(str(_ck))
-                                if current_account_data:
-                                    for _ck in (current_account_data.get('auth_uid'), current_account_data.get('account_id')):
-                                        if _ck:
-                                            cache_invalidate(str(_ck))
-                                await _trigger_squad_restart(ts, f'No match in {int(MATCH_SEARCH_TIMEOUT)}s x{c_timeouts} -> refreshing session')
-                                raise ConnectionError('Cache expired')
+                                await _trigger_squad_restart(ts, f'No match in {int(MATCH_SEARCH_TIMEOUT)}s x{c_timeouts} -> rebuilding squad')
+                                raise ConnectionError('Search timeout restart')
                             await _trigger_squad_restart(ts, f'No match in {int(MATCH_SEARCH_TIMEOUT)}s -> restarting search')
                             raise ConnectionError('Search timeout 90s - restart')
                     try:
