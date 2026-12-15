@@ -37,6 +37,11 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
 from protobuf_decoder.protobuf_decoder import Parser
 from message_ids import MESSAGE_ID_TO_NAME
+from urllib.parse import urlparse as _urlparse
+from guest_generator import (
+    fetch_version_config as _gg_fetch_version_config,
+    build_login_and_data_payloads as _gg_build_login_and_data_payloads,
+)
 try:
     import JXETeam_pb2 as JXE_XT
     import JXEFF_pb2 as JXE_X
