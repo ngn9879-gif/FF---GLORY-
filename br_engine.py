@@ -947,15 +947,31 @@ async def version_config(region='ID'):
         fallback = ('OB55', '1.134.21', 'https://loginbp.ppmainecoonghj.com/', 'https://100067.connect.garena.com', '1.134.1')
         _VER_CACHE[reg] = (fallback, time.time())
         return fallback
+_TOKEN_GRANT_LOCK = None
+_NEXT_TOKEN_GRANT_AT = 0.0
+_TOKEN_429_UNTIL = 0.0
+
 async def get_access_token(uid, password):
+    global _TOKEN_GRANT_LOCK, _NEXT_TOKEN_GRANT_AT, _TOKEN_429_UNTIL
+    if _TOKEN_GRANT_LOCK is None:
+        _TOKEN_GRANT_LOCK = asyncio.Lock()
     url = 'https://100067.connect.garena.com/oauth/guest/token/grant'
     hdrs = {'Host': '100067.connect.garena.com', 'User-Agent': 'Dalvik/2.1.0 (Linux; U; Android 12; SM-G998B Build/SP1A.210812.016)', 'Content-Type': 'application/x-www-form-urlencoded', 'Accept-Encoding': 'gzip, deflate, br', 'Connection': 'close'}
     data = {'uid': str(uid), 'password': password, 'response_type': 'token', 'client_type': '2', 'client_secret': HEX_KEY, 'client_id': '100067'}
     _BAN_CODES = {1013, 1014, 1015, 10013, 10014, 10015, 4026531857}
     _BAN_WORDS = ('ban', 'suspend', 'frozen', 'freeze', 'terminated', 'blocked', 'disabled', 'restricted')
-    for attempt in range(5):
+    for attempt in range(3):
         try:
-            r = await client.post(url, headers=hdrs, data=data)
+            async with _TOKEN_GRANT_LOCK:
+                now_t = time.time()
+                if now_t < _TOKEN_429_UNTIL:
+                    wait_cd = min(20.0, _TOKEN_429_UNTIL - now_t)
+                    await asyncio.sleep(wait_cd + random.uniform(0.5, 1.5))
+                now_t = time.time()
+                if now_t < _NEXT_TOKEN_GRANT_AT:
+                    await asyncio.sleep(_NEXT_TOKEN_GRANT_AT - now_t)
+                _NEXT_TOKEN_GRANT_AT = time.time() + 1.6 + random.uniform(0.2, 0.6)
+                r = await client.post(url, headers=hdrs, data=data)
             if r.status_code == 403:
                 print_error(f'[BANNED] Account {uid} HTTP 403')
                 return 'BANNED'
@@ -972,11 +988,12 @@ async def get_access_token(uid, password):
                     print_error(f'[BANNED] Account {uid} banned/suspended (code={ec})')
                     return 'BANNED'
             if r.status_code == 429:
-                await asyncio.sleep(2.0 * (attempt + 1) + random.uniform(0.5, 1.5))
-                continue
+                _TOKEN_429_UNTIL = time.time() + 15.0 + random.uniform(1.0, 5.0)
+                print_warning(f'[RATE-LIMIT] Garena 429 on {uid}, pausing 15s...')
+                return None
         except Exception:
             pass
-        await asyncio.sleep(random.uniform(0.3, 0.8))
+        await asyncio.sleep(random.uniform(0.8, 1.5))
     return None
 
 async def parse_results(parsed):
