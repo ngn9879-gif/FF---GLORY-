@@ -659,14 +659,30 @@ async def _trigger_squad_restart(ts: dict, reason: str='Squad restart'):
 _team_state = _new_team_state()
 _team_states: Dict[str, dict] = {'default': _team_state}
 
+def _resolve_group_size(gid: str) -> int:
+    try:
+        p = os.path.join(TEAMS_DIR, f'group_{gid}.json')
+        if os.path.exists(p):
+            with open(p, 'r', encoding='utf-8') as f:
+                d = json.load(f)
+            n = len(d.get('accounts', []))
+            if 1 <= n <= 4:
+                return n
+    except Exception:
+        pass
+    return TEAM_BOTS
+
 def _get_team_state(group_id: Optional[str]=None) -> dict:
     gid = str(group_id or 'default')
     if gid not in _team_states:
-        _team_states[gid] = _new_team_state()
+        st = _new_team_state()
+        st['target_size'] = _resolve_group_size(gid)
+        _team_states[gid] = st
     return _team_states[gid]
 
 async def _team_member_join(uid, ts=None, confirmed: bool=False):
     ts = ts or _team_state
+    t_sz = int(ts.get('target_size') or TEAM_SIZE)
     uid = str(uid)
     async with ts['members_lock']:
         before = len(ts['members'])
@@ -675,8 +691,8 @@ async def _team_member_join(uid, ts=None, confirmed: bool=False):
             ts.setdefault('confirmed_members', set()).add(uid)
         after = len(ts['members'])
     if after != before:
-        print_success(f'[TEAM]  In team ({after}/{TEAM_SIZE}) | joined: {uid}')
-        if after >= TEAM_SIZE:
+        print_success(f'[TEAM]  In team ({after}/{t_sz}) | joined: {uid}')
+        if after >= t_sz:
             ev = ts.get('ready_event')
             if ev is not None:
                 ev.set()
@@ -684,7 +700,7 @@ async def _team_member_join(uid, ts=None, confirmed: bool=False):
             for p_uid in list(ts['peers'].keys()):
                 role = 'LEADER' if ts['leader_uid'] == p_uid else 'MEMBER'
                 joined = p_uid in ts['members']
-                tag = f'IN_TEAM ({after}/{TEAM_SIZE}) [{role}]' if joined else f'JOINING ({after}/{TEAM_SIZE}) [{role}]'
+                tag = f'IN_TEAM ({after}/{t_sz}) [{role}]' if joined else f'JOINING ({after}/{t_sz}) [{role}]'
                 bot_state.update_status(p_uid, tag, await _get_match_count(p_uid))
         except Exception:
             pass
