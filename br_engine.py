@@ -4452,6 +4452,7 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
                     pass
 
 async def account_loop_guest(uid, password, region_override=None, clan_override=None, group_id=None):
+    fail_streak = 0
     while True:
         try:
             print_info(f'[LOGIN] Guest {uid}...')
@@ -4468,13 +4469,16 @@ async def account_loop_guest(uid, password, region_override=None, clan_override=
                     pass
                 break
             if not ad:
-                print_error(f'Login failed {uid}, retry 2s')
+                fail_streak += 1
+                wait_s = min(30.0, 4.0 * (2 ** min(fail_streak - 1, 3))) + random.uniform(1.0, 3.0)
+                print_error(f'Login failed {uid}, retry {int(wait_s)}s')
                 try:
                     bot_state.update_status(str(uid), 'ERROR')
                 except Exception:
                     pass
-                await asyncio.sleep(2)
+                await asyncio.sleep(wait_s)
                 continue
+            fail_streak = 0
             if region_override:
                 ad['region'] = region_override
             if ad.get('account_id'):
