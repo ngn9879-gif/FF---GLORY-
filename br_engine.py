@@ -1491,12 +1491,15 @@ async def send_majorlogin(data, release_version, server_url):
     try:
         url = f'{server_url}MajorLogin' if server_url.endswith('/') else f'{server_url}/MajorLogin'
         hdrs = headers.copy()
+        hdrs['Authorization'] = 'Bearer '
         hdrs['ReleaseVersion'] = str(release_version)
         hdrs['X-GA-SV'] = str(int(time.time()))
-        hdrs['Host'] = 'loginbp.ppmainecoonghj.com'
+        hdrs['Host'] = _urlparse(url).hostname or 'loginbp.ppmainecoonghj.com'
         r = await client.post(url, headers=hdrs, data=data)
         if r.status_code != 200:
             print_error(f'[MAJORLOGIN] HTTP {r.status_code}')
+            if r.status_code in (400, 403):
+                version_config_invalidate()
             return None
         c = r.content
         if _check_majorlogin_ban(None, c):
