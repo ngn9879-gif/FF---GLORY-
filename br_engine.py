@@ -1369,13 +1369,13 @@ def _build_real_login_fields(access_token, open_id, platform, client_version, de
 
 async def get_payload(access_token, open_id, platform, version, lang_code='en', region='ID', uid_hint=None):
     dev = get_device_for_account(str(uid_hint or open_id))
-    major_login = _build_real_login_fields(access_token, open_id, platform, version, dev=dev, lang_code=lang_code, region=region)
-    get_login_data = dict(major_login)
-    get_login_data[99] = '0'
-    get_login_data[103] = 1
-    proto1 = _pb_encode_ordered(major_login).hex()
-    proto2 = _pb_encode_ordered(get_login_data).hex()
-    return (bytes.fromhex(encrypt_aes(proto1)), bytes.fromhex(encrypt_aes(proto2)))
+    return _gg_build_login_and_data_payloads(
+        access_token, open_id, platform, version,
+        lang_code=lang_code, region=region,
+        client_ip=dev.get('client_ip'),
+        device_id=dev.get('unique_device_id'),
+        device_profile=dev,
+    )
 
 async def build_majorlogin_payload(open_id, access_token, platform, client_version, dev, region='BD'):
     try:
