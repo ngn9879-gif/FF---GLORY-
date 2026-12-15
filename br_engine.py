@@ -931,35 +931,22 @@ async def _get_app_version_async(reg: str) -> str:
 async def version_config(region='ID'):
     reg = str(region or 'BD').upper()
     now = time.time()
-    if reg in _VER_CACHE and now - _VER_CACHE[reg][1] < 7200.0:
+    if reg in _VER_CACHE and now - _VER_CACHE[reg][1] < 1800.0:
         return _VER_CACHE[reg][0]
     async with _VER_CACHE_LOCK:
-        if reg in _VER_CACHE and time.time() - _VER_CACHE[reg][1] < 7200.0:
+        if reg in _VER_CACHE and time.time() - _VER_CACHE[reg][1] < 1800.0:
             return _VER_CACHE[reg][0]
-        app_version = await _get_app_version_async(reg)
-        lang = REGION_LANG.get(reg, 'en')
-        url = f'https://version.ggwhitehawk.com/live/ver.php?version={app_version}&lang={lang}&device=android&channel=android&appstore=googleplay&region={reg}&whitelist_version=1.3.0&whitelist_sp_version=1.0.0'
         try:
-            r = await client.get(url)
-            r.raise_for_status()
-            d = r.json()
-            su = d.get('server_url')
-            rv = d.get('remote_version')
-            lr = d.get('latest_release_version')
-            gops = [u.strip() for u in d.get('gop_url', '').split(';') if u.strip()]
-            gop_1 = gops[0] if gops else 'https://ffmconnect.ppmainecoonghj.com'
-            if d.get('vercfg_sign'):
-                _VERCFG_SIGN_CACHE[reg] = str(d['vercfg_sign'])
-            if su:
-                res = (lr or 'OB55', rv or '1.132.21', su, gop_1, app_version)
+            loop = asyncio.get_running_loop()
+            res = await loop.run_in_executor(None, _gg_fetch_version_config, reg)
+            if res and len(res) == 5:
                 _VER_CACHE[reg] = (res, time.time())
                 return res
         except Exception as e:
             print_error(f'[VERCONFIG] {e}')
-        fallback = ('OB55', '1.132.21', 'https://loginbp.ppmainecoonghj.com/', 'https://ffmconnect.ppmainecoonghj.com', app_version or '1.132.21')
+        fallback = ('OB55', '1.134.21', 'https://loginbp.ppmainecoonghj.com/', 'https://100067.connect.garena.com', '1.134.1')
         _VER_CACHE[reg] = (fallback, time.time())
         return fallback
-
 async def get_access_token(uid, password):
     url = 'https://100067.connect.garena.com/oauth/guest/token/grant'
     hdrs = {'Host': '100067.connect.garena.com', 'User-Agent': 'Dalvik/2.1.0 (Linux; U; Android 12; SM-G998B Build/SP1A.210812.016)', 'Content-Type': 'application/x-www-form-urlencoded', 'Accept-Encoding': 'gzip, deflate, br', 'Connection': 'close'}
