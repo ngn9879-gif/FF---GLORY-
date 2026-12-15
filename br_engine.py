@@ -4022,7 +4022,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                     break
                 if conn_opened_at and time.time() - conn_opened_at < 4.0 and (not is_clean_restart):
                     instant_drops += 1
-                    if instant_drops >= 3:
+                    if instant_drops >= 6:
                         print_warning(f'[LOGIN] {uid_str} dropped immediately {instant_drops}x -> invalidating cache & re-logging in')
                         try:
                             if current_account_data:
