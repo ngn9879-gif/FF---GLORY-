@@ -2454,7 +2454,7 @@ class MoveState:
         self.server_physx_state = v[14]
         self.server_update_seq += 1
 _LIVE_UDP_GAMES = 0
-_UDP_NEEDED_CMDS = frozenset((1, 2, 3, 100, 101, 103, 107, MSG_PLAYER_STATE_SYNC))
+_UDP_NEEDED_CMDS = frozenset((1, 2, 3, 100, 101, 103, 107, 130, 1900, 1901, MSG_SYNC_SERVER_TIME, MSG_PLAYER_STATE_SYNC, 20011, 20012, 20038, 2000, 2001))
 
 def _adaptive_move_interval() -> float:
     n = _LIVE_UDP_GAMES
