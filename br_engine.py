@@ -2366,7 +2366,8 @@ def read_varint(data: bytes, offset: int) -> Tuple[int, int]:
             break
         s += 7
     return (r, offset)
-MSG_PLAYER_STATE_SYNC = next((mid for mid, name in MESSAGE_ID_TO_NAME.items() if name == 'UDP_PLAYER_STATE_SYNC'), 2001)
+MSG_SYNC_SERVER_TIME = 20000
+MSG_PLAYER_STATE_SYNC = 20001
 _ZIGZAG_SMALL = tuple((_sync_uleb_encode((i << 1 ^ i >> 63) & 18446744073709551615) for i in range(-2048, 2048)))
 
 def _sync_zigzag_encode(n):
