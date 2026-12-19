@@ -2110,35 +2110,42 @@ def _sync_decode_packet(packet, key, mask=None, needed_cmds=None):
 async def decode_packet(packet, key, mask=None):
     return _sync_decode_packet(packet, key, mask=mask)
 
-async def build_match_startup_packets(token, udp_key, match_code, account_id, block_val, server_ip='', region='ID', client_version='1.132.21', client_version_code='2019121229', access_token='', mode_id=BR_MODE_ID, map_id=BR_MAP_ID, client_launch_ticks=None):
+_OB56_JOIN_PREPARE_EXT_HEX = (
+    '00800161313166373466306437643664333662336337306532333632346165663439323538333832346133333430353566666139613638393061353263303637313461f005'
+    '21deff2ef63d2f50cee5572bedf6bee09ab931086cfa78683cc9f1846c5fca65e80f42688484edf8e38eb4f66a1867c2cff711cb67dddf83305e1d9e30c41bee6bd4a651'
+    'a82261e54c182a456c88e4feffeb2d262310b654b1a952fb91310d81eac5d8f1dda266806c06d090f9e0a00223356666da52cbf74bb5931f3b4397da632155108224764468'
+    'ff8976337ac498588aa3f3a0eb39b5709ab985b9fb0254894ea898d24cc3f387edccbe2b6c5a3493b6727aa8fca8d4b629c0f9893a68ecf26a9dc259c11fa66c54db7a5c74'
+    '491845452adac03bdf50f7543b1df60a6258e65e975f195c0a71a5a4946f3d678a443df88069774e006328ffd132bc5c1a0ab1cfe7ca5f75d0081bd1222949117dd6cda0fd23'
+    'f6bb2b5e93c8a63e9a74e4d78f1b1c70fd079f682331e064332b05bebe14723045c7101941b6c963e96f16348ae1f7a947d567c0bf2ce952fd8ad9f2d431e8e02c68edec5ac3'
+    '914c29d6f570d2bc85f8c8f2be12b905b9e7c7f44b2bfc6a7f54748cbe69'
+)
+
+async def build_match_startup_packets(token, udp_key, match_code, account_id, block_val, server_ip='', region='ID', client_version='1.135.3', client_version_code='2019121489', access_token='', mode_id=BR_MODE_ID, map_id=BR_MAP_ID, client_launch_ticks=None):
     token = token.strip()
     udp_key = bytes.fromhex(udp_key)
     match_code = [int(ch) for ch in str(match_code).strip()]
-    thunder_jwt = token[:660] if len(token) > 660 else token
-    sharma_jwt = token[660:] if len(token) > 660 else ''
+    thunder_jwt = token[:1060] if len(token) > 1060 else token
+    sharma_jwt = token[1060:] if len(token) > 1060 else ''
     eth = thunder_jwt.encode() if isinstance(thunder_jwt, str) else thunder_jwt
     esh = sharma_jwt.encode() if isinstance(sharma_jwt, str) else sharma_jwt
-    garena420 = _sync_has_ssan_zig(len(eth)) + eth
+    garena420 = _sync_has_ssan_zig(len(eth)) + eth + b'\x00\x00'
     reg = str(region).upper() if region else 'ID'
     if client_launch_ticks is None:
         client_launch_ticks = int((time.time() - random.uniform(25.0, 90.0)) * 10000000) + 621355968000000000
-    csoversea_block = bytes.fromhex('ca0163736f7665727365612e7374726f6e67686f6c642e66726565666972656d6f62696c652e636f6d3b302e302e302e303b33342e3132362e37362e34353b33342e38372e3137372e31343b33342e38372e3137302e3233303b33352e3138352e3138332e3537000000000000010000000000000000000000000100000000000100000000030200') + _sync_has_ssan_zig(int(client_launch_ticks)) + b'\x02\x00'
-    mid = bytes.fromhex('0000000001010101030101') + _sync_has_ssan_zig(len(reg)) + reg.encode()
+    csoversea_block = bytes.fromhex('ca0163736f7665727365612e7374726f6e67686f6c642e66726565666972656d6f62696c652e636f6d3b302e302e302e303b33342e3132362e37362e34353b33342e38372e3137372e31343b33342e38372e3137302e3233303b33352e3138352e3138332e353700000000000001000000000000000000000000010000ae0600000000020000030200') + _sync_has_ssan_zig(int(client_launch_ticks)) + b'\x02\x00'
+    mid = bytes.fromhex('0000000001010102030101') + _sync_has_ssan_zig(len(reg)) + reg.encode()
     mid += bytes.fromhex('0001030001000004')
     mid += _sync_has_ssan_zig(len(client_version)) + client_version.encode()
     mid += _sync_has_ssan_zig(len(client_version_code)) + client_version_code.encode()
     mid += csoversea_block
     clean_ip = server_ip.split(':')[0] if server_ip else '0.0.0.0'
     mid += _sync_has_ssan_zig(len(clean_ip)) + clean_ip.encode()
-    if access_token:
-        clean_acc = access_token.strip()
-        mid += _sync_has_ssan_zig(len(clean_acc)) + clean_acc.encode()
     mid += _sync_has_ssan_zig(len(esh)) + esh
     tg = _sync_uleb_encode(int(account_id)) + _sync_uleb_encode(int(block_val)) + _sync_uleb_encode(1) + _sync_uleb_encode(int(mode_id)) + _sync_uleb_encode(int(block_val)) + _sync_uleb_encode(int(map_id)) + mid
     process = _sync_sv_frame(94, match_code, 2, 447, 0, 1, garena420, udp_key)
-    loading = _sync_sv_frame(90, match_code, 2, 448, 1, 1, tg, udp_key)
-    return (process.hex(), loading.hex())
-
+    process_ext = _sync_sv_frame(95, match_code, 2, 447, 1, 1, bytes.fromhex(_OB56_JOIN_PREPARE_EXT_HEX), udp_key)
+    loading = _sync_sv_frame(90, match_code, 2, 448, 2, 1, tg, udp_key)
+    return (f'{process.hex()}|{process_ext.hex()}', loading.hex())
 async def build_movement_packet_2001(key_bytes, msg_key, player_state, x, y, z, tick, counter, move_state, account_uid, room_code, phase='arena'):
     if phase == 'game':
         TAIL = b'\x00' * 7 + b'\x93\xca\xd5\xf9\x0b' + b'\x8e\xfe\xfc\xf7\x0b' + b'\xf4\xe0\xfe\xf7\x03' + b'\x00\x00'
