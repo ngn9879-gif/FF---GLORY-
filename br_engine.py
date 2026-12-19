@@ -2666,7 +2666,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
         anti_started = False
         last_activity = time.time()
         consecutive_resets = 0
-        thunder_bytes = bytes.fromhex(thunder)
+        thunder_frames = [bytes.fromhex(x) for x in str(thunder).split('|') if x.strip()]
         sharma_bytes = bytes.fromhex(sharma)
 
         def _on_datagram(resp, saddr):
