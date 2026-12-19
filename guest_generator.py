@@ -1043,9 +1043,12 @@ class GarenaClient:
                     cand = decode_protobuf_dict(cb)
                     if not cand:
                         continue
-                    keys = set(cand.keys())
-                    has_jwt = ("8" in keys) or (8 in keys)
-                    has_url = ("10" in keys) or (10 in keys)
+                    v8 = cand.get("8", {}).get("data") if isinstance(cand.get("8"), dict) else cand.get(8)
+                    v10 = cand.get("10", {}).get("data") if isinstance(cand.get("10"), dict) else cand.get(10)
+                    has_jwt = isinstance(v8, str) and v8.startswith("eyJ")
+                    has_url = isinstance(v10, str) and v10.startswith("http")
+                    if not has_jwt:
+                        continue
                     score = len(cand) + (100 if has_jwt else 0) + (50 if has_url else 0)
                     if score > best_score:
                         best = cand
