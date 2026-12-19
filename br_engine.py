@@ -2428,7 +2428,7 @@ class MoveState:
             oid = frame['orderId']
             if self.pending_ack is None or oid - self.pending_ack & 65535 < 32768:
                 self.pending_ack = oid
-        if frame['cmd'] == MSG_PLAYER_STATE_SYNC:
+        if frame['cmd'] in (MSG_PLAYER_STATE_SYNC, 2001, 20001) and not (frame.get('flags', 0) & 17):
             self._on_own_state(frame['content'] or b'')
         elif frame['cmd'] == 3:
             c = frame['content'] or b''
