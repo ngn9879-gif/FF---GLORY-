@@ -2515,7 +2515,7 @@ async def phase_tick_2000_worker(sock, ip, port, key_bytes, mask, state, stop_ev
                 k = key_bytes[0]
                 v80 = (k << 8 | k) & 65535
                 hdr = bytearray([random.choice(AUTO_MOVE_MSG_KEYS) & 255, 0])
-                hdr += _sync_encode_header(nr, 0, 2000, None, flags, len(body), k, v80)
+                hdr += _sync_encode_header(nr, 0, MSG_SYNC_SERVER_TIME, None, flags, len(body), k, v80)
                 if ack_ord is not None:
                     a = (int(ack_ord) & 65535 ^ v80) & 65535
                     hdr += bytes([a & 255, a >> 8, k])
