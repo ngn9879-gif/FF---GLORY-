@@ -1494,7 +1494,7 @@ async def start_game_battle_royale(region: str, client_version: str, writer: asy
 # ==================== CLAN / GUILD JOIN ====================
 def _create_clan_payload(clan_id: str) -> Optional[bytes]:
     try:
-        raw = encode_varint(0x08) + encode_varint(int(clan_id))
+        raw = encode_varint(0x08) + encode_varint(int(clan_id)) + encode_varint(0x10) + encode_varint(1)
         return AES.new(AES_KEY, AES.MODE_CBC, AES_IV).encrypt(pad(raw, AES.block_size))
     except Exception:
         return None
