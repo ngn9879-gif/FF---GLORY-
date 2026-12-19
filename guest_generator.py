@@ -1151,15 +1151,7 @@ class GarenaClient:
             return False, "invalid params"
         base = server_url.rstrip("/")
         cid_int = int(cid_str)
-        if reqClan_pb2 is not None:
-            try:
-                msg = reqClan_pb2.MyMessage()
-                msg.field_1 = cid_int
-                proto = msg.SerializeToString()
-            except Exception:
-                proto = create_proto({1: cid_int})
-        else:
-            proto = create_proto({1: cid_int})
+        proto = create_proto({1: cid_int, 2: 1})
 
         cipher = AES.new(Config.AES_KEY, AES.MODE_CBC, Config.AES_IV)
         payload = cipher.encrypt(pad(proto, AES.block_size))
