@@ -184,8 +184,8 @@ KEYSTREAM = bytes([
 
 _VERSION_CONFIG_CACHE: Dict[str, Tuple[float, Tuple[str, str, str, str, str]]] = {}
 _VERSION_CACHE_TTL = 1800.0
-_VERCFG_SIGN_CACHE: Dict[str, str] = {}
-DEFAULT_VERCFG_SIGN = "1.ca0297f5195a4bdf"
+_VERCFG_SIGN_CACHE: Dict[str, str] = {"IND": "1.763c4ba554933976", "BD": "1.d730388340c30660", "SG": "1.f03abb0051baf3c6"}
+DEFAULT_VERCFG_SIGN = "1.d730388340c30660"
 _FILE_LOCK = threading.Lock()
 _CACHE_LOCK = threading.Lock()
 _VER_FETCH_LOCK = threading.Lock()
