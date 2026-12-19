@@ -2062,7 +2062,7 @@ def _sync_decode_packet(packet, key, mask=None, needed_cmds=None):
         f = _sync_try_header(data, layout, k, v80)
         if not f:
             continue
-        if f['flags'] > 7 or f['sendOption'] > 7:
+        if f['flags'] > 31 or f['sendOption'] > 7:
             continue
         if f['flags'] & 4:
             if f['headerLen'] + 3 > n:
