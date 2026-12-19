@@ -922,10 +922,9 @@ async def get_playstore_version():
     return res.get('version')
 _VER_CACHE: Dict[str, Tuple[Tuple, float]] = {}
 _VER_CACHE_LOCK = asyncio.Lock()
-_VERCFG_SIGN_CACHE: Dict[str, str] = {}
+_VERCFG_SIGN_CACHE: Dict[str, str] = {'IND': '1.763c4ba554933976', 'BD': '1.d730388340c30660', 'SG': '1.f03abb0051baf3c6'}
 _APP_VER_CACHE: Dict[str, Tuple[str, float]] = {}
-DEFAULT_VERCFG_SIGN = 'c8e41b7a93f02d56e1a94c7b8203f5d1'
-
+DEFAULT_VERCFG_SIGN = '1.d730388340c30660'
 def version_config_invalidate():
     _VER_CACHE.clear()
     print_warning('[VERSION] Cache invalidated')
