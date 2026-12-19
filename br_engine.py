@@ -2777,7 +2777,9 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 if thunder_sent:
                     return
                 try:
-                    transport.sendto(thunder_bytes, (rip, port))
+                    for _tbytes in thunder_frames:
+                        transport.sendto(_tbytes, (rip, port))
+                        await asyncio.sleep(0.015)
                     thunder_sent = True
                     await asyncio.sleep(bypass_jitter(0.02, 0.01))
                     ack = _sync_build_packet(104, nr_mask, 0, 2, None, 1, b'\x01\x00', udp_key_bytes)
