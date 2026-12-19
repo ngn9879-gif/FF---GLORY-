@@ -1359,7 +1359,7 @@ def _REI_br_prefix(region="BD") -> str:
 
 def REI_create_team(key: bytes, iv: bytes, game_version: Optional[str] = None, region="BD") -> bytes:
     reg = str(region or "BD").upper()
-    gv = str(game_version or GenConfig.GAME_VERSION or 1.135.3)
+    gv = str(game_version or GenConfig.GAME_VERSION or '1.135.3')
     fields = {
         1: 1,
         2: {
@@ -1387,7 +1387,7 @@ def REI_create_team(key: bytes, iv: bytes, game_version: Optional[str] = None, r
 
 def REI_join_match(account_id: int, group_id: str, key: bytes, iv: bytes, region="BD", game_version: Optional[str] = None) -> bytes:
     reg = str(region or "BD").upper()
-    gv = str(game_version or GenConfig.GAME_VERSION or 1.135.3)
+    gv = str(game_version or GenConfig.GAME_VERSION or '1.135.3')
     fields = {
         1: 4,
         2: {
