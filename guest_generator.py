@@ -706,7 +706,7 @@ def build_login_and_data_payloads(
         3:   now_str_val,
         4:   "free fire",
         5:   1 if plat_str in ("1", "4") else plat_int,
-        7:   str(game_version),
+        7:   Config.GAME_VERSION,
         11:  "WIFI",
         19:  device_id,
         20:  client_ip,
@@ -717,7 +717,7 @@ def build_login_and_data_payloads(
         29:  str(access_token),
         30:  1,
         42:  "WIFI",
-        73:  2,
+        73:  1,
         76:  1,
         78:  3,
         79:  2,
@@ -729,12 +729,13 @@ def build_login_and_data_payloads(
         88:  plat_int,
         92:  random.randint(5000, 9000),
         93:  "android",
-        95:  111207,
+        95:  111107,
         97:  1,
         98:  1,
         99:  plat_str,
         100: plat_str,
         102: _FIELD_102_BYTES,
+        108: FIELD_22,
     })
 
     get_login_data = dict(major_login)
