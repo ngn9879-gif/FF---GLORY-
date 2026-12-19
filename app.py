@@ -1327,8 +1327,8 @@ async def build_tcp_startup_packet(account_id, token, server_time, key, iv, regi
     enc_len = f"{len(enc)//2:08x}"
     reg = str(region).upper() if region else "BD"
     if typ == "OnLine":
-        pfx = "7219" if reg in ("BD", "ID") else ("7214" if reg == "IND" else "7215")
-        return f"{pfx}{uid_hex}{ts_hex}00000000{enc_len}{enc}"
+        pfx = "7319" if reg in ("BD", "ID") else ("7314" if reg == "IND" else "7315")
+        return f"{pfx}{uid_hex}{ts_hex}00000000{ts_hex}{enc_len}{enc}"
     pfx = "9219" if reg in ("BD", "ID") else ("9214" if reg == "IND" else "9215")
     return f"{pfx}{uid_hex}{ts_hex}{enc_len}{enc}"
 
